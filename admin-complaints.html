@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaints - Admin - COMSATS Sahiwal</title>
+    <link rel="icon" href="images/comsats-logo.png">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+    <!-- ========== Header (Admin) ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="admin-complaints.html" class="brand">
+                <img src="images/comsats-logo.png" alt="COMSATS University Islamabad logo">
+                <div class="brand-text">
+                    <span class="uni-name">COMSATS University Islamabad</span>
+                    <span class="campus-name">Sahiwal Campus</span>
+                </div>
+            </a>
+
+            <div class="header-user">
+                <span class="user-chip"><span id="userName"></span><span class="role">(Admin)</span></span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <span class="portal-name">Maintenance Admin Panel</span>
+            <a href="admin-complaints.html" class="active">All Complaints</a>
+            <a href="admin-summary.html">Summary Report</a>
+        </div>
+    </nav>
+
+
+    <!-- ========== Page content ========== -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>All Complaints</h2>
+            <p>View every complaint from students and update its status.</p>
+        </div>
+
+        <!-- Success / error message (filled by JavaScript) -->
+        <div id="message" class="message"></div>
+
+        <div class="card">
+
+            <!-- Filter by status -->
+            <div class="filter-bar">
+                <label for="statusFilter"><strong>Show:</strong></label>
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Complaint</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Rows are added here by JavaScript -->
+                    <tbody id="complaintsTable">
+                        <tr>
+                            <td colspan="8" class="empty-text">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/comsats-logo.png" alt="COMSATS logo">
+                <span>
+                    <strong>COMSATS University Islamabad, Sahiwal Campus</strong><br>
+                    Campus Complaint and Maintenance Management System
+                </span>
+            </div>
+            <div>&copy; 2026 Department of Computer Science. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/admin-complaints.js"></script>
+
+</body>
+
+</html>

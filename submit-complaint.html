@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - COMSATS Sahiwal Complaint Portal</title>
+    <link rel="icon" href="images/comsats-logo.png">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+    <!-- ========== Header (Student) ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="submit-complaint.html" class="brand">
+                <img src="images/comsats-logo.png" alt="COMSATS University Islamabad logo">
+                <div class="brand-text">
+                    <span class="uni-name">COMSATS University Islamabad</span>
+                    <span class="campus-name">Sahiwal Campus</span>
+                </div>
+            </a>
+
+            <div class="header-user">
+                <span class="user-chip"><span id="userName"></span><span class="role">(Student)</span></span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <span class="portal-name">Complaint &amp; Maintenance Portal</span>
+            <a href="submit-complaint.html" class="active">Submit Complaint</a>
+            <a href="my-complaints.html">My Complaints</a>
+        </div>
+    </nav>
+
+
+    <!-- ========== Page content ========== -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>Submit a New Complaint</h2>
+            <p>Tell us about a problem with a campus facility. The maintenance team will update its status.</p>
+        </div>
+
+        <div class="card">
+
+            <!-- Success / error message (filled by JavaScript) -->
+            <div id="message" class="message"></div>
+
+            <form id="complaintForm">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category_id">Category</label>
+                        <select id="category_id" name="category_id">
+                            <option value="">-- Select a category --</option>
+                            <!-- Options are loaded from the database by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" maxlength="100"
+                            placeholder="e.g. Room B-10, Lab 2, Library">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Complaint Title</label>
+                    <input type="text" id="title" name="title" maxlength="150"
+                        placeholder="e.g. Projector not working">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"
+                        placeholder="Explain the problem in a few lines"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Complaint</button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/comsats-logo.png" alt="COMSATS logo">
+                <span>
+                    <strong>COMSATS University Islamabad, Sahiwal Campus</strong><br>
+                    Campus Complaint and Maintenance Management System
+                </span>
+            </div>
+            <div>&copy; 2026 Department of Computer Science. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/submit-complaint.js"></script>
+
+</body>
+
+</html>

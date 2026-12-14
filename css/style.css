@@ -1,0 +1,672 @@
+/* ============================================================
+   style.css
+   One stylesheet for every page of the project.
+   Colours are taken from the COMSATS University logo.
+   ============================================================ */
+
+
+/* ---------- 1. Colours (change them here only) ---------- */
+:root {
+    --purple: #4b2c85;          /* COMSATS ring purple      */
+    --purple-dark: #331d5e;
+    --blue: #1560ac;            /* COMSATS globe blue       */
+    --blue-dark: #0e4a86;
+    --blue-light: #e8f0fa;
+    --page-bg: #f3f4f9;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e2e5ee;
+    --white: #ffffff;
+}
+
+
+/* ---------- 2. Basic reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background-color: var(--page-bg);
+    line-height: 1.5;
+
+    /* keeps the footer at the bottom of short pages */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--blue);
+}
+
+
+/* ============================================================
+   3. HEADER (all pages after login)
+   ============================================================ */
+.site-header {
+    background: linear-gradient(90deg, var(--purple-dark), var(--purple) 55%, var(--blue));
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* logo + university name */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.brand img {
+    width: 52px;
+    height: 52px;
+    background-color: var(--white);
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.brand-text .uni-name {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.brand-text .campus-name {
+    display: block;
+    font-size: 13px;
+    color: #d9d2f0;
+}
+
+/* user name + logout on the right */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-chip {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+.user-chip .role {
+    color: #d9d2f0;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+
+/* ---------- Navigation bar under the header ---------- */
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.navbar .portal-name {
+    font-weight: 600;
+    color: var(--purple);
+    margin-right: 18px;
+    padding: 12px 0;
+}
+
+.navbar a {
+    display: inline-block;
+    padding: 13px 14px;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.navbar a:hover {
+    color: var(--blue);
+}
+
+.navbar a.active {
+    color: var(--blue);
+    font-weight: 600;
+    border-bottom-color: var(--blue);
+}
+
+
+/* ============================================================
+   4. FOOTER (all pages)
+   ============================================================ */
+.site-footer {
+    margin-top: auto;               /* pushes footer to the bottom */
+    background-color: var(--purple-dark);
+    color: #cfc8e6;
+    font-size: 13px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand img {
+    width: 34px;
+    height: 34px;
+    background-color: var(--white);
+    border-radius: 50%;
+    padding: 1px;
+}
+
+.footer-brand strong {
+    color: var(--white);
+}
+
+
+/* ============================================================
+   5. PAGE LAYOUT
+   ============================================================ */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.page-heading h2 {
+    font-size: 24px;
+    color: var(--purple-dark);
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+.card {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.card-title {
+    font-size: 17px;
+    color: var(--purple-dark);
+    margin-bottom: 14px;
+}
+
+
+/* ============================================================
+   6. LOGIN AND REGISTER PAGES
+   ============================================================ */
+.auth-page {
+    flex: 1;
+    display: flex;
+}
+
+/* left side: campus branding */
+.auth-brand {
+    flex: 1;
+    background: linear-gradient(150deg, var(--purple-dark), var(--purple) 50%, var(--blue));
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 48px 40px;
+}
+
+.auth-brand .big-logo {
+    width: 150px;
+    height: 150px;
+    background-color: var(--white);
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    margin-bottom: 22px;
+}
+
+.auth-brand h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+}
+
+.auth-brand .campus {
+    font-size: 19px;
+    color: #e2dcf5;
+    margin-bottom: 18px;
+}
+
+.auth-brand .divider {
+    width: 70px;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 2px;
+    margin: 0 auto 18px;
+    opacity: 0.8;
+}
+
+.auth-brand h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.auth-brand .intro {
+    max-width: 420px;
+    color: #e6e1f6;
+    margin-bottom: 22px;
+}
+
+/* facility tags under the intro text */
+.facility-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 440px;
+}
+
+.facility-list li {
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+}
+
+/* right side: the form */
+.auth-form-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-box h2 {
+    font-size: 24px;
+    color: var(--purple-dark);
+    margin-bottom: 4px;
+}
+
+.auth-box .subtitle {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.auth-box .bottom-link {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.demo-accounts {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background-color: var(--blue-light);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #374151;
+}
+
+
+/* ============================================================
+   7. FORMS
+   ============================================================ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid #cfd4e0;
+    border-radius: 6px;
+    background-color: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(21, 96, 172, 0.15);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* ============================================================
+   8. BUTTONS
+   ============================================================ */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--blue);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--blue-dark);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-logout {
+    padding: 6px 14px;
+    font-size: 14px;
+    background-color: var(--white);
+    color: var(--purple);
+}
+
+.btn-logout:hover {
+    background-color: #ece7f7;
+}
+
+
+/* ============================================================
+   9. SUCCESS / ERROR MESSAGES
+   ============================================================ */
+.message {
+    display: none;            /* hidden until JavaScript shows it */
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+}
+
+.message.success {
+    display: block;
+    background-color: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #16a34a;
+}
+
+.message.error {
+    display: block;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #dc2626;
+}
+
+
+/* ============================================================
+   10. TABLES
+   ============================================================ */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background-color: #f1eff8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--purple);
+}
+
+tbody tr:hover {
+    background-color: #fafbff;
+}
+
+td .description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-text {
+    text-align: center;
+    color: var(--muted);
+    padding: 24px;
+}
+
+
+/* ============================================================
+   11. STATUS BADGES
+   ============================================================ */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge.pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge.in-progress {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.resolved {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+
+/* ============================================================
+   12. ADMIN: FILTER BAR AND STATUS UPDATE
+   ============================================================ */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.filter-bar select,
+.status-update select {
+    padding: 7px 10px;
+    border: 1px solid #cfd4e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.status-update {
+    display: flex;
+    gap: 6px;
+}
+
+
+/* ============================================================
+   13. ADMIN: SUMMARY BOXES
+   ============================================================ */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-box {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--purple);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+.summary-box.pending-box  { border-top-color: #d97706; }
+.summary-box.progress-box { border-top-color: var(--blue); }
+.summary-box.resolved-box { border-top-color: #16a34a; }
+
+.summary-box .number {
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--purple-dark);
+}
+
+.summary-box .label {
+    color: var(--muted);
+}
+
+/* report heading shown on the summary page (also when printed) */
+.report-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.report-head img {
+    width: 60px;
+    height: 60px;
+}
+
+.report-head h2 {
+    font-size: 22px;
+    color: var(--purple-dark);
+}
+
+.report-head p {
+    color: var(--muted);
+}
+
+
+/* ============================================================
+   14. PRINT (Summary Report)
+   ============================================================ */
+@media print {
+    .site-header,
+    .navbar,
+    .site-footer,
+    .no-print {
+        display: none;
+    }
+
+    body {
+        background-color: var(--white);
+    }
+
+    .card,
+    .summary-box {
+        box-shadow: none;
+    }
+}
+
+
+/* ============================================================
+   15. SMALL SCREENS (mobile)
+   ============================================================ */
+@media (max-width: 860px) {
+    .auth-page {
+        flex-direction: column;
+    }
+
+    .auth-brand {
+        padding: 32px 20px;
+    }
+
+    .header-inner,
+    .navbar-inner {
+        flex-wrap: wrap;
+    }
+
+    .brand-text .uni-name {
+        font-size: 15px;
+    }
+
+    .form-row,
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

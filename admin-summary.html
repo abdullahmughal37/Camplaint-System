@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Report - Admin - COMSATS Sahiwal</title>
+    <link rel="icon" href="images/comsats-logo.png">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+    <!-- ========== Header (Admin) ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="admin-complaints.html" class="brand">
+                <img src="images/comsats-logo.png" alt="COMSATS University Islamabad logo">
+                <div class="brand-text">
+                    <span class="uni-name">COMSATS University Islamabad</span>
+                    <span class="campus-name">Sahiwal Campus</span>
+                </div>
+            </a>
+
+            <div class="header-user">
+                <span class="user-chip"><span id="userName"></span><span class="role">(Admin)</span></span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <span class="portal-name">Maintenance Admin Panel</span>
+            <a href="admin-complaints.html">All Complaints</a>
+            <a href="admin-summary.html" class="active">Summary Report</a>
+        </div>
+    </nav>
+
+
+    <!-- ========== Page content ========== -->
+    <main class="container">
+
+        <!-- Report heading (also appears when the report is printed) -->
+        <div class="report-head">
+            <img src="images/comsats-logo.png" alt="COMSATS logo">
+            <div>
+                <h2>Complaint Summary Report</h2>
+                <p>COMSATS University Islamabad, Sahiwal Campus</p>
+            </div>
+        </div>
+
+        <p class="no-print" style="margin-bottom: 20px;">
+            <button class="btn" onclick="window.print()">Print Report</button>
+        </p>
+
+
+        <!-- ---------- Totals by status ---------- -->
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                <div class="number" id="totalCount">0</div>
+                <div class="label">Total Complaints</div>
+            </div>
+
+            <div class="summary-box pending-box">
+                <div class="number" id="pendingCount">0</div>
+                <div class="label">Pending</div>
+            </div>
+
+            <div class="summary-box progress-box">
+                <div class="number" id="progressCount">0</div>
+                <div class="label">In Progress</div>
+            </div>
+
+            <div class="summary-box resolved-box">
+                <div class="number" id="resolvedCount">0</div>
+                <div class="label">Resolved</div>
+            </div>
+
+        </div>
+
+
+        <!-- ---------- Totals by category ---------- -->
+        <div class="card">
+
+            <h3 class="card-title">Complaints by Category</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Number of Complaints</th>
+                    </tr>
+                </thead>
+
+                <!-- Rows are added here by JavaScript -->
+                <tbody id="categoryTable">
+                    <tr>
+                        <td colspan="2" class="empty-text">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p id="generatedAt" style="color: #6b7280; font-size: 13px;"></p>
+
+    </main>
+
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/comsats-logo.png" alt="COMSATS logo">
+                <span>
+                    <strong>COMSATS University Islamabad, Sahiwal Campus</strong><br>
+                    Campus Complaint and Maintenance Management System
+                </span>
+            </div>
+            <div>&copy; 2026 Department of Computer Science. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/admin-summary.js"></script>
+
+</body>
+
+</html>

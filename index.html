@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - COMSATS Sahiwal Complaint Portal</title>
+    <link rel="icon" href="images/comsats-logo.png">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <!-- ========== Left side: campus branding ========== -->
+        <section class="auth-brand">
+
+            <img src="images/comsats-logo.png" alt="COMSATS University Islamabad logo" class="big-logo">
+
+            <h1>COMSATS University Islamabad</h1>
+            <p class="campus">Sahiwal Campus</p>
+
+            <div class="divider"></div>
+
+            <h3>Campus Complaint &amp; Maintenance Portal</h3>
+            <p class="intro">
+                Report problems with university facilities and track them until they are resolved.
+            </p>
+
+            <ul class="facility-list">
+                <li>Classrooms</li>
+                <li>Laboratories</li>
+                <li>Furniture</li>
+                <li>Electricity</li>
+                <li>Internet</li>
+            </ul>
+
+        </section>
+
+
+        <!-- ========== Right side: login form ========== -->
+        <section class="auth-form-side">
+            <div class="auth-box">
+
+                <h2>Welcome back</h2>
+                <p class="subtitle">Log in with your campus account</p>
+
+                <!-- Success / error message (filled by JavaScript) -->
+                <div id="message" class="message"></div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@campus.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Your password">
+                    </div>
+
+                    <button type="submit" class="btn btn-full">Log In</button>
+
+                </form>
+
+                <p class="bottom-link">
+                    New student? <a href="register.html">Create an account</a>
+                </p>
+
+                <!-- Demo accounts from the SQL file -->
+                <div class="demo-accounts">
+                    <strong>Demo accounts:</strong><br>
+                    Admin: admin@campus.edu / admin123<br>
+                    Student: student@campus.edu / student123
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/comsats-logo.png" alt="COMSATS logo">
+                <span>
+                    <strong>COMSATS University Islamabad, Sahiwal Campus</strong><br>
+                    Campus Complaint and Maintenance Management System
+                </span>
+            </div>
+            <div>&copy; 2026 Department of Computer Science. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>
